@@ -76,6 +76,11 @@ func getCommands() map[string]cliCommand {
 			description: "Inspects a caught pokemon",
 			callback:    commandInspect,
 		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "Lists all pokemon currently in the user's pokedex",
+			callback:    commandDex,
+		},
 		"explore": {
 			name:        "explore",
 			description: "Lists all pokemon found in a specific area",
@@ -301,6 +306,19 @@ Types:
 		pok.Stats[3].Base, pok.Stats[4].Base, pok.Types[0].Type.Name)
 	if len(pok.Types) > 1 {
 		fmt.Printf("	- %s\n", pok.Types[1].Type.Name)
+	}
+	return nil
+}
+
+// Lists all pokemon the user has caught.
+func commandDex(conf *config, args ...string) error {
+	if len(conf.dex) == 0 {
+		return errors.New("Your pokedex is currently empty. Try catching some pokemon.")
+	}
+
+	fmt.Println("Your Pokedex:")
+	for key := range conf.dex {
+		fmt.Printf("  - %s\n", key)
 	}
 	return nil
 }
